@@ -1,0 +1,23 @@
+<!-- views/error.ejs -->
+<!-- Vista de error: muestra un aviso claro ante rutas, estilos o camisetas inexistentes y permite volver al inicio (HU9) -->
+<%- include('partials/head') %>
+
+<body>
+  <%- include('partials/navbar') %>
+
+  <main class="main">
+    <section class="seccion-error">
+      <h2><%= typeof titulo !== 'undefined' ? titulo : 'Error' %></h2>
+      <p class="mensaje-error">
+        <%= typeof mensaje !== 'undefined' ? mensaje : 'No se ha encontrado lo que buscas.' %>
+      </p>
+      <p class="volver-inicio">
+        <a href="/" class="boton-detalle">Volver al inicio</a>
+      </p>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+
+</html>

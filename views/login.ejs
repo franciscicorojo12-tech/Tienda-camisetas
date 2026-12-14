@@ -1,0 +1,36 @@
+<!-- views/login.ejs -->
+<!-- Formulario de acceso para el administrador: permite iniciar sesión y muestra aviso si falla (HU10, HU11) -->
+<%- include('partials/head') %>
+
+<body>
+  <%- include('partials/navbar') %>
+
+  <main class="main">
+    <section class="seccion-login">
+      <h2><%= titulo %></h2>
+
+      <!-- HU11: Mostramos el aviso cuando las credenciales introducidas son incorrectas -->
+      <% if (typeof errorCredenciales !== 'undefined' && errorCredenciales) { %>
+        <p class="mensaje-error"><%= errorCredenciales %></p>
+      <% } %>
+
+      <form action="/login" method="post" class="form-login">
+        <div class="campo-formulario">
+          <label for="usuario">Usuario</label>
+          <input type="text" id="usuario" name="usuario" required>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+
+        <button type="submit" class="boton-enviar">Entrar</button>
+      </form>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+
+</html>
