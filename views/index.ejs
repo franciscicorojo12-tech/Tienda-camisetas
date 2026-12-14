@@ -1,0 +1,46 @@
+<!-- views/index.ejs -->
+<!-- Página de inicio: muestra las camisetas que están en oferta (HU1) -->
+<%- include('partials/head') %>
+
+<body>
+  <%- include('partials/navbar') %>
+
+  <main class="main">
+    <section class="seccion">
+      <h2><%= titulo %></h2>
+
+      <!-- Si no hay camisetas en oferta mostramos un aviso sencillo -->
+      <% if (!camisetas || camisetas.length === 0) { %>
+        <p class="mensaje-vacio">No hay camisetas en oferta en este momento.</p>
+      <% } else { %>
+        <div class="grid-camisetas">
+          <% camisetas.forEach(function (camiseta) { %>
+            <article class="tarjeta-camiseta">
+              <!-- Etiqueta visual indicando que el producto está en oferta -->
+              <% if (camiseta.oferta) { %>
+                <p class="etiqueta-oferta">Oferta</p>
+              <% } %>
+
+              <!-- Mostramos la primera imagen de la camiseta si existe -->
+              <% if (camiseta.imagenes && camiseta.imagenes.length > 0) { %>
+                <img
+                  src="<%= camiseta.imagenes[0] %>"
+                  alt="<%= camiseta.nombre %>"
+                  class="imagen-camiseta"
+                >
+              <% } %>
+
+              <h3 class="titulo-camiseta"><%= camiseta.nombre %></h3>
+              <p class="precio-camiseta"><%= Number(camiseta.precio).toFixed(2).replace('.', ',') %> &euro;</p>
+              <a href="/camiseta/<%= camiseta.id %>" class="boton-detalle">Ver detalle</a>
+            </article>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+
+</html>

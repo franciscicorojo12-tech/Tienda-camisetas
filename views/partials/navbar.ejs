@@ -1,0 +1,29 @@
+<!-- views/partials/navbar.ejs -->
+<!-- Cabecera y barra de navegación común con marca, estilos dinámicos y acceso/cierre de sesión -->
+<header class="header">
+    <h1>CamisetasShop</h1>
+    <nav class="menu">
+      <ul>
+        <!-- Enlace directo a la página de inicio con las ofertas (HU1) -->
+        <li><a href="/">Inicio</a></li>
+  
+        <!-- Generamos un enlace por cada estilo disponible en el catálogo (HU2) -->
+        <% if (typeof estilos !== 'undefined' && estilos) { %>
+          <% estilos.forEach(function (estilo) { %>
+            <% const etiquetaEstilo = String(estilo).charAt(0).toUpperCase() + String(estilo).slice(1); %>
+            <li><a href="/estilo/<%= estilo %>"><%= etiquetaEstilo %></a></li>
+          <% }) %>
+        <% } %>
+  
+        <!-- Página informativa sobre la marca (HU8) -->
+        <li><a href="/sobre-nosotros">Sobre nosotros</a></li>
+  
+        <!-- HU10 y HU12: Mostramos Logout si el administrador tiene sesión abierta, o Login si no -->
+        <% if (typeof session !== 'undefined' && session && session.logged) { %>
+          <li><a href="/logout">Logout</a></li>
+        <% } else { %>
+          <li><a href="/login">Login</a></li>
+        <% } %>
+      </ul>
+    </nav>
+  </header>

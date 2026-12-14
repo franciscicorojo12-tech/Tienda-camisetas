@@ -1,0 +1,13 @@
+<!-- views/partials/head.ejs -->
+<!-- Cabecera HTML común para todas las vistas con metadatos, título dinámico y hoja de estilos única -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Si la vista pasa un título concreto lo mostramos junto al nombre de la tienda -->
+  <title><%= typeof titulo !== 'undefined' ? titulo + ' · CamisetasShop' : 'CamisetasShop' %></title>
+  <!-- Enlazamos únicamente nuestra hoja principal de estilos sin dependencias externas -->
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
