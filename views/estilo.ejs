@@ -1,0 +1,60 @@
+<!-- views/estilo.ejs -->
+<!-- Listado por estilo: muestra las camisetas del estilo y permite filtrar por colores existentes en ese estilo (HU2, HU3) -->
+<%- include('partials/head') %>
+
+<body>
+  <%- include('partials/navbar') %>
+
+  <main class="main">
+    <section class="seccion">
+      <h2><%= titulo %></h2>
+
+      <!-- Filtro de color limitado a los colores disponibles en el estilo actual (HU3) -->
+      <div class="filtro-estilo">
+        <label for="filtroColor">Color:</label>
+        <select id="filtroColor" name="color">
+          <option value="todos" <%= !colorSeleccionado || colorSeleccionado === 'todos' ? 'selected' : '' %>>Todos los colores</option>
+          <% if (typeof colores !== 'undefined' && colores) { %>
+            <% colores.forEach(function (color) { %>
+              <% const etiquetaColor = String(color).charAt(0).toUpperCase() + String(color).slice(1); %>
+              <option value="<%= color %>" <%= String(colorSeleccionado).toLowerCase() === String(color).toLowerCase() ? 'selected' : '' %>>
+                <%= etiquetaColor %>
+              </option>
+            <% }) %>
+          <% } %>
+        </select>
+      </div>
+
+      <!-- Si el filtro de color no devuelve camisetas dentro de este estilo avisamos claramente -->
+      <% if (!camisetas || camisetas.length === 0) { %>
+        <p class="mensaje-vacio">No hay camisetas de este estilo con el color seleccionado.</p>
+      <% } else { %>
+        <div class="grid-camisetas">
+          <% camisetas.forEach(function (camiseta) { %>
+            <article class="tarjeta-camiseta">
+              <% if (camiseta.oferta) { %>
+                <p class="etiqueta-oferta">Oferta</p>
+              <% } %>
+
+              <% if (camiseta.imagenes && camiseta.imagenes.length > 0) { %>
+                <img
+                  src="<%= camiseta.imagenes[0] %>"
+                  alt="<%= camiseta.nombre %>"
+                  class="imagen-camiseta"
+                >
+              <% } %>
+
+              <h3 class="titulo-camiseta"><%= camiseta.nombre %></h3>
+              <p class="precio-camiseta"><%= Number(camiseta.precio).toFixed(2).replace('.', ',') %> &euro;</p>
+              <a href="/camiseta/<%= camiseta.id %>" class="boton-detalle">Ver detalle</a>
+            </article>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+
+</html>

@@ -1,0 +1,82 @@
+<!-- views/detalle.ejs -->
+<!-- Ficha completa de una camiseta: datos, descripción formateada, galería con miniaturas, enlace al estilo y borrado para admin (HU4-HU7, HU13-HU15) -->
+<%- include('partials/head') %>
+
+<body>
+  <%- include('partials/navbar') %>
+
+  <main class="main">
+    <section class="detalle-camiseta">
+      <div class="galeria-camiseta">
+        <!-- Miniaturas laterales para cambiar la imagen principal sin recargar (HU6) -->
+        <% if (camiseta.imagenes && camiseta.imagenes.length > 0) { %>
+          <div class="miniaturas-camiseta">
+            <% camiseta.imagenes.forEach(function (imgUrl, idx) { %>
+              <button
+                type="button"
+                class="miniatura-btn <%= idx === 0 ? 'activa' : '' %>"
+                data-img="<%= imgUrl %>"
+              >
+                <img src="<%= imgUrl %>" alt="Miniatura <%= idx + 1 %> de <%= camiseta.nombre %>">
+              </button>
+            <% }) %>
+          </div>
+
+          <div class="imagen-principal-contenedor">
+            <img
+              id="imagenPrincipal"
+              src="<%= camiseta.imagenes[0] %>"
+              alt="<%= camiseta.nombre %>"
+              class="imagen-principal"
+            >
+          </div>
+        <% } %>
+      </div>
+
+      <div class="info-camiseta">
+        <h2><%= camiseta.nombre %></h2>
+
+        <% if (camiseta.oferta) { %>
+          <p class="etiqueta-oferta">Oferta</p>
+        <% } %>
+
+        <p class="precio-detalle"><%= Number(camiseta.precio).toFixed(2).replace('.', ',') %> &euro;</p>
+
+        <ul class="datos-camiseta">
+          <li><strong>Talla:</strong> <%= camiseta.talla %></li>
+          <li><strong>Color:</strong> <%= camiseta.color %></li>
+          <li><strong>Estilo:</strong> <%= camiseta.estilo %></li>
+        </ul>
+
+        <!-- HU5: Descripción con formato procedente de productos.json -->
+        <div class="descripcion-camiseta">
+          <%- camiseta.descripcion %>
+        </div>
+
+        <!-- HU7: Enlace para volver al listado del estilo de esta camiseta -->
+        <p class="volver-estilo">
+          <a href="/estilo/<%= camiseta.estilo %>" class="enlace-estilo">
+            Ver más camisetas de estilo <%= camiseta.estilo %>
+          </a>
+        </p>
+
+        <!-- HU13-HU15: Acción de eliminar visible únicamente si hay sesión de administrador iniciada -->
+        <% if (typeof session !== 'undefined' && session && session.logged) { %>
+          <form
+            action="/camiseta/<%= camiseta.id %>/eliminar"
+            method="post"
+            class="form-eliminar"
+          >
+            <button type="submit" class="boton-eliminar">Eliminar camiseta</button>
+          </form>
+        <% } %>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+  <!-- Script en cliente para cambiar la imagen principal al pulsar una miniatura (HU6) -->
+  <script src="/js/main.js"></script>
+</body>
+
+</html>
